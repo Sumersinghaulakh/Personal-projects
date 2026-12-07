@@ -1,0 +1,35 @@
+Internal ctest changing into directory: /tmp/cpu8-build
+UpdateCTestConfiguration  from :/tmp/cpu8-build/DartConfiguration.tcl
+UpdateCTestConfiguration  from :/tmp/cpu8-build/DartConfiguration.tcl
+Test project /tmp/cpu8-build
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: cpu8_tests
+
+1: Test command: /tmp/cpu8-build/cpu8_tests
+1: Working Directory: /tmp/cpu8-build
+1: Test timeout computed to be: 10000000
+1: PASS: 393806 checks
+1/2 Test #1: cpu8_tests .......................   Passed    0.01 sec
+test 2
+    Start 2: cli_examples
+
+2: Test command: /usr/bin/cmake "-DCPU=/tmp/cpu8-build/cpu8" "-DEXAMPLES=/mnt/data/cpu8/examples" "-P" "/mnt/data/cpu8/tests/cli_examples.cmake"
+2: Working Directory: /tmp/cpu8-build
+2: Test timeout computed to be: 10000000
+2: -- 01_add: machine code and output verified
+2: -- 02_sub: machine code and output verified
+2: -- 03_memory: machine code and output verified
+2: -- 04_loop: machine code and output verified
+2: -- 05_conditional: machine code and output verified
+2: -- 06_carry: machine code and output verified
+2/2 Test #2: cli_examples .....................   Passed    0.03 sec
+
+100% tests passed, 0 tests failed out of 2
+
+Total Test time (real) =   0.04 sec

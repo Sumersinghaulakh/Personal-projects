@@ -1,0 +1,38 @@
+digraph CPU8 {
+ graph [rankdir=LR, bgcolor="white", fontname="Arial", pad=0.25, nodesep=0.4, ranksep=0.65];
+ node [shape=box, style="rounded,filled", fillcolor="#eef3f8", color="#60758b", fontname="Arial", fontsize=12, margin="0.14,0.10"];
+ edge [color="#52677b", fontname="Arial", fontsize=10];
+ assembler [label="Two-pass assembler\nAssembly → machine bytes",fillcolor="#f6f7fa"];
+ ram [label="Shared RAM\n256 × 8 bits\nCode + data",fillcolor="#dce8f5"];
+ subgraph cluster_cpu {
+  label="CPU8  |  8-bit processor"; color="#8499ae"; style="rounded"; fontname="Arial";
+  control [label="Control unit\nDecode + execute",fillcolor="#dce8f5"];
+  pc [label="PC\nNext byte address"];
+  mar [label="MAR\nAddress register"];
+  mdr [label="MDR\nData register"];
+  ir [label="IR\nOpcode register"];
+  regs [label="A / B\nGeneral registers"];
+  alu [label="ALU\nArithmetic + logic",fillcolor="#d9eee7"];
+  flags [label="Z / C / N / V\nStatus flags",fillcolor="#d9eee7"];
+  pc -> mar [label="fetch"];
+  control -> mar [label="data address"];
+  mdr -> ir [label="opcode"];
+  ir -> control [label="decode"];
+  mdr -> control [label="operand"];
+  control -> pc [label="branch / advance"];
+  mdr -> regs [dir=both,label="load / store"];
+  control -> alu [label="operation",style=dashed];
+  regs -> alu [dir=both,label="inputs / result"];
+  alu -> flags [label="result flags"];
+  flags -> control [label="branch condition"];
+ }
+ assembler -> ram [label="load image"];
+ mar -> ram [label="8-bit address bus"];
+ ram -> mdr [dir=both,label="8-bit data bus"];
+ debugger [label="Debugger\nTrace + state + statistics",fillcolor="#f6f7fa"];
+ control -> debugger [label="execution events",style=dashed];
+ regs -> debugger [label="state",style=dashed];
+ ram -> debugger [label="read-only inspection",style=dashed];
+ output [label="OUT\nOutput history"];
+ control -> output [label="emit A"];
+}
